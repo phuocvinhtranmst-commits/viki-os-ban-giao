@@ -175,7 +175,9 @@ brain/Memory/
 
 # Thư mục CHA chứa MỌI second brain (mô hình mới) - DỮ LIỆU CÁ NHÂN, không đẩy vào repo code.
 # Backup riêng lên git repo khác (xem comment bind-mount trong docker-compose.yml).
-brains/
+brains/*
+# Ban ban giao: chi cho phep 2 brain sach duoi day, du lieu khach van bi bo qua
+!brains/Brain Default/
 # Bản backup brain do server tự tạo (DỮ LIỆU CÁ NHÂN) - tuyệt đối không version.
 brains-backup/
 
