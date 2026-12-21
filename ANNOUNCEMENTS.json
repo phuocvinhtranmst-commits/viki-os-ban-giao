@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "announcements": [
+    {
+      "id": "viki-king-ai-welcome",
+      "kind": "community",
+      "title": "Chào mừng đến với Viki (King AI)",
+      "summary": "Hệ điều hành trợ lý AI cá nhân và doanh nghiệp của bạn đã sẵn sàng hoạt động.",
+      "body": "Bấm biểu tượng chuông trên thanh điều hướng để theo dõi các việc cần bạn quyết định, kết quả công việc nền và nhắc hẹn.",
+      "published_at": "2026-12-13",
+      "priority": "normal"
+    }
+  ]
+}

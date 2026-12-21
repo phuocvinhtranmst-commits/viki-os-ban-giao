@@ -1,0 +1,6 @@
+#!/bin/bash
+# App bundle entrypoint -> delegates to bin/viki-start.sh.
+# Resolves the repo root relative to this bundle, so keep "VIKI OS.app"
+# inside the repo folder (repo/VIKI OS.app/Contents/MacOS/viki).
+DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+exec "${DIR}/bin/viki-start.sh"

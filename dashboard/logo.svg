@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="58.85 50.5 202 202" width="512" height="512">
+  <!-- VIKI (King AI) Royal Emerald & Crown Gold vector mark -->
+  <rect x="64" y="56" width="191" height="191" rx="46" fill="#063C2C" stroke="#F5B841" stroke-width="7"/>
+  <!-- Golden Crown with Ruby Diamond -->
+  <path d="M112 118 L124 88 L146 105 L160 80 L174 105 L196 88 L208 118 Z" fill="#F5B841" stroke="#FFC965" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="160,72 170,86 160,100 150,86" fill="#FF4500"/>
+  <!-- Viki Robot Visor -->
+  <rect x="96" y="124" width="128" height="86" rx="36" fill="#041F16" stroke="#F5B841" stroke-width="5.5"/>
+  <!-- Glowing Golden Happy Eyes & Smile -->
+  <path d="M122 168 A 14 16 0 0 1 146 168" fill="none" stroke="#FFC965" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M174 168 A 14 16 0 0 1 198 168" fill="none" stroke="#FFC965" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M148 184 Q 160 195 172 184" fill="none" stroke="#FFC965" stroke-width="6" stroke-linecap="round"/>
+</svg>

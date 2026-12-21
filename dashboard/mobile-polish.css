@@ -1,0 +1,1937 @@
+/* ==========================================================================
+ * mobile-polish.css — Responsive Mobile Polish & Video Upload/Player Styles
+ * Generated & verified by 10-agent parallel audit across 22 mobile screens
+ * Targets: 320px–768px phones & tablets + desktop/mobile inline video UI
+ * ========================================================================== */
+
+/* Global mobile viewport safety net */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+
+/* ── [01] Mobile header status/notice pill, bell notification popup, and mobile navigation drawer (<=768px & 320-380px) ── */
+@media (max-width: 768px) {
+  /* Top bar: keep menu & bell fixed 34px, strictly bound center column without clipping dropdowns or badge */
+  .hud-top {
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  .hud-top .nav-toggle-btn,
+  .hud-top .notification-trigger {
+    flex: 0 0 34px;
+    width: 34px;
+    min-width: 34px;
+  }
+  .hud-top .notification-trigger {
+    margin-left: auto;
+  }
+  .hud-center-title {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .hud-center-title > .status-line,
+  .status-line {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  .engine-banner {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Notice pill: clamp both pinned (inline between menu & bell) and transient fixed banner, plus bold inline child */
+  .status-notice {
+    min-width: 0;
+    max-width: calc(100vw - 12px);
+    left: max(6px, env(safe-area-inset-left, 0px));
+    right: max(6px, env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 0 4px 0 10px;
+    gap: 4px;
+  }
+  .status-notice.pinned {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    z-index: 4;
+    overflow: hidden;
+  }
+  .status-notice .stl-txt {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13.5px;
+  }
+  .status-notice .stl-txt b {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .status-notice .stl-count {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .status-notice .stl-x {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+  }
+  .status-line .bg-pill,
+  .status-appt {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .status-line .bg-pop {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 50px);
+    left: 8px;
+    right: 8px;
+    width: auto;
+    min-width: 0;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+  }
+
+  /* Bell notification panel: symmetric viewport bounds and truncation inside header/filter/rows */
+  .notification-panel {
+    top: calc(var(--topbar-h, 46px) + 6px);
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    width: auto;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+    max-height: min(72dvh, calc(100dvh - var(--topbar-h, 46px) - 20px - env(safe-area-inset-bottom, 0px)));
+  }
+  .notification-panel.menu-open {
+    min-height: min(72dvh, calc(100dvh - var(--topbar-h, 46px) - 20px - env(safe-area-inset-bottom, 0px)));
+  }
+  .noti-head {
+    padding: 12px 12px 10px 14px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .noti-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+  }
+  .noti-close,
+  .noti-refresh {
+    flex: 0 0 auto;
+  }
+  .noti-bar {
+    padding: 0 12px 10px 14px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .noti-filter-btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .noti-filter-btn .noti-fdot,
+  .noti-filter-btn svg,
+  .noti-filter-btn .ic {
+    flex: 0 0 auto;
+  }
+  #notiFilterLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #notificationReadAll {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .noti-menu {
+    left: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    box-sizing: border-box;
+  }
+  .noti-opt-t {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .noti-list {
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  .noti-row {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .noti-row-top {
+    min-width: 0;
+  }
+  .noti-kn {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .noti-time {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .noti-fg {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .noti-fg-n {
+    flex: 1 1 140px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .noti-fg select {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .noti-fl li {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .noti-fl li > span {
+    flex: 1 1 160px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .noti-push {
+    padding: 10px 12px 10px 14px;
+    min-width: 0;
+  }
+  .noti-push-note.loi {
+    overflow-wrap: anywhere;
+  }
+
+  /* Mobile nav drawer: explicit z-index above fixed topbar, no horizontal overflow, no 340px group clipping */
+  .nav-backdrop {
+    z-index: 58;
+  }
+  .rail {
+    z-index: 62;
+    width: min(280px, 82vw);
+    max-width: 82vw;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    left: calc(-1 * min(280px, 82vw) - 8px);
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+  }
+  body.nav-open .rail {
+    left: 0;
+    visibility: visible;
+  }
+  .rail-nav,
+  .rail-group {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .rail-grp-lbl {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .rail-grp-lbl .grp-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rail-group.open > .rail-grp-items {
+    max-height: none;
+    overflow: visible;
+  }
+  .rail-item {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .rail-item .rail-lbl {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+  .rail-sys,
+  .rail-sys .navbar-brain {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .rail-sys .navbar-brain {
+    flex-wrap: nowrap;
+  }
+  .rail-sys .bp-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .rail-lang {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .rail-lang-sel {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .rail-foot {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .rail-foot .rf-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .rail-foot .rf-ver,
+  .rail-foot .rf-author {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rail-foot .rf-install,
+  .rail-foot .rf-star {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 380px) {
+  .hud-top {
+    gap: 4px;
+    padding-left: max(6px, env(safe-area-inset-left, 0px));
+    padding-right: max(6px, env(safe-area-inset-right, 0px));
+  }
+  .status-notice {
+    padding: 0 2px 0 9px;
+    gap: 2px;
+  }
+  .status-notice .stl-txt {
+    font-size: 12.5px;
+  }
+  .status-notice .stl-x {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .notification-panel {
+    left: 6px;
+    right: 6px;
+    max-width: calc(100vw - 12px);
+  }
+  .noti-filter-btn {
+    font-size: 13.5px;
+    padding: 0 8px 0 9px;
+    gap: 6px;
+  }
+  #notificationReadAll {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .rail {
+    width: min(268px, 84vw);
+    max-width: 84vw;
+    left: calc(-1 * min(268px, 84vw) - 8px);
+  }
+}
+
+
+/* ── [02] Floating Mascot (#javisPet) — Mobile Responsive Positioning, Tucking & Drawer Avoidance ── */
+@media (max-width: 768px) {
+  /* Compact footprint on phones (overrides style.css:5323 100px cap) */
+  #javisPet.pet {
+    width: min(var(--pet-size, 72px), 44px);
+    height: min(var(--pet-size, 72px), 44px);
+  }
+  #javisPet.pet[data-out="1"],
+  #javisPet.pet[data-menu="1"] {
+    width: min(var(--pet-size, 72px), 56px);
+    height: min(var(--pet-size, 72px), 56px);
+  }
+
+  /* Dock safely above bottom FABs (.nv-fab) and composer (.hud-voice),
+     overriding pet.js inline top: 62% when not actively dragging */
+  #javisPet.pet:not([data-dragging="1"]) {
+    top: auto !important;
+    bottom: calc(172px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: none;
+  }
+
+  /* Re-enable edge-tucking on mobile for ALL variants including [data-viki="1"]
+     (overrides style.css:6233-6234 translateX(-6px)/translateX(6px)) */
+  #javisPet.pet[data-out="0"]:not([data-menu="1"]):not([data-dragging="1"]) .pet-body {
+    opacity: 0.72;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .22));
+  }
+  #javisPet.pet[data-out="0"][data-side="right"]:not([data-menu="1"]):not([data-dragging="1"]) .pet-body {
+    transform: translateX(58%);
+  }
+  #javisPet.pet[data-out="0"][data-side="left"]:not([data-menu="1"]):not([data-dragging="1"]) .pet-body {
+    transform: translateX(-58%);
+  }
+  #javisPet.pet[data-out="1"] .pet-body,
+  #javisPet.pet[data-menu="1"] .pet-body,
+  #javisPet.pet[data-dragging="1"] .pet-body {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Keep .pet-menu inside 375px viewport bounds */
+  #javisPet.pet .pet-menu {
+    max-width: min(260px, calc(100vw - 74px));
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    z-index: 2;
+  }
+  #javisPet.pet .pet-menu button[disabled] {
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* Hide mascot when drawers, side panels, sheets, nav, keyboard, or composers are active
+     (extends console.css:3917 body.on-teams #javisPet) */
+  body.on-teams #javisPet,
+  body.kb-open #javisPet,
+  body.nav-open #javisPet,
+  body.brain-max #javisPet,
+  body:has(.hud-voice:focus-within) #javisPet:not([data-menu="1"]),
+  body:has(
+    .wspage.right-open,
+    .wspage.left-open,
+    .tm-page[data-side="1"],
+    .nv-drawer,
+    .nv-sheet,
+    .nv-modal,
+    .notification-panel:not([hidden]),
+    .ord-sheet,
+    .eb-sheet,
+    .share-dlg-wrap,
+    .ap-layer,
+    .mp-layer
+  ) #javisPet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #javisPet.pet {
+    width: min(var(--pet-size, 72px), 40px);
+    height: min(var(--pet-size, 72px), 40px);
+  }
+  #javisPet.pet[data-out="1"],
+  #javisPet.pet[data-menu="1"] {
+    width: min(var(--pet-size, 72px), 50px);
+    height: min(var(--pet-size, 72px), 50px);
+  }
+  #javisPet.pet .pet-menu {
+    max-width: min(240px, calc(100vw - 66px));
+  }
+  #javisPet.pet .pet-menu button {
+    min-height: 40px;
+    padding: 6px 10px 6px 6px;
+    font-size: 13px;
+    white-space: normal;
+  }
+}
+
+
+/* ── [03] Viki OS Mobile Dashboard Audit (Drawer, Plus Menu, Model/Effort Bar, Attachments & Video Bubbles) ── */
+@media (max-width: 768px) {
+  /* 1) Left conversation drawer (.chatpage-side / .ws-left): higher specificity to beat
+        later-injected <style id="cp-css"> from console.js and hide shadow/focus when closed. */
+  body .chatpage,
+  body .wspage {
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  body .chatpage > .chatpage-side,
+  body .wspage > .ws-left {
+    transform: translateX(-110%);
+    box-shadow: none;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .2s ease, visibility 0s linear .2s;
+  }
+
+  body .chatpage.side-open > .chatpage-side,
+  body .wspage.left-open > .ws-left {
+    transform: translateX(0);
+    box-shadow: 10px 0 40px var(--shadow-veil);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .2s ease, visibility 0s linear 0s;
+  }
+
+  /* 2) #plusMenu / .cp-menu on narrow phones: align flush with #hudVoice, cap width & height
+        so top/left/right never clip even when model-picker.js POP_MIN = 160 or kb-open triggers. */
+  .cp-menu {
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hud-voice .cp-menu,
+  .hud-voice #plusMenu {
+    left: 0;
+    right: auto;
+    width: min(320px, calc(100vw - 24px));
+    max-width: 100%;
+    max-height: min(
+      50dvh,
+      360px,
+      var(--cp-pop-room, 50dvh),
+      max(96px, calc(var(--vv-h, var(--app-h, 100dvh)) - 168px))
+    );
+  }
+
+  body.kb-open .hud-voice .cp-menu,
+  body.kb-open .hud-voice #plusMenu {
+    max-height: min(
+      44dvh,
+      max(96px, calc(var(--vv-h, 100dvh) - 132px))
+    );
+  }
+
+  .cp-menu .cp-search {
+    font-size: 16px;
+  }
+
+  /* 3) Bottom model / effort bar (#cpUnder / #cpChips): allow shrinking + multi-line wrap. */
+  .cp-under .cp-chips {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px 4px;
+  }
+
+  #cpChips > .mb-chip,
+  #cpChips > .cp-eff {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #mbModelTxt {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 4) Attachment chips (.attach-bar / .attach-chip) and <video>/<img> bubbles (.jv-video, .msg-attach). */
+  .attach-bar.has-items {
+    padding: 6px 12px;
+  }
+
+  .attach-chip,
+  .attach-chip.pinned {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .attach-chip video {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .attach-chip .chip-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .attach-chip .chip-meta {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .attach-bar .attach-note {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .msg-attach {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .msg-attach .att-img {
+    max-width: 100%;
+  }
+
+  .msg-attach img {
+    max-width: min(160px, 100%);
+    height: auto;
+  }
+
+  .msg-attach video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 55dvh;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  .msg-attach .file-tag {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .msg-attach .att-mat {
+    max-width: min(260px, 100%);
+    box-sizing: border-box;
+  }
+
+  .msg-user .bubble {
+    min-width: 0;
+    max-width: min(92%, 100%);
+    box-sizing: border-box;
+  }
+
+  .msg-javis .bubble {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chat-img,
+  .jv-video,
+  .msg-javis .bubble img,
+  .msg-javis .bubble video,
+  .msg-user .bubble img,
+  .msg-user .bubble video {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+  }
+
+  .jv-video,
+  .msg-javis .bubble video,
+  .msg-user .bubble video {
+    max-height: 60dvh;
+  }
+}
+
+@media (max-width: 480px) {
+  .hud-voice {
+    --cp-under-h: 58px;
+  }
+
+  #cpChips > .mb-chip,
+  #cpChips > .cp-eff {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 12.5px;
+  }
+
+  #cpChips > .cp-limit {
+    width: 28px;
+    height: 28px;
+  }
+
+  .msg-user .bubble {
+    max-width: 94%;
+  }
+
+  .msg-attach .att-mat-ten {
+    max-width: 100%;
+  }
+}
+
+
+/* ── [04] Partners page right drawer (#wsPage / .wspage and aside#wsRight.ws-right) mobile layout & workflow step wrapping ── */
+@media (max-width: 768px) {
+  /* Bug 2: clip horizontal overflow on #wsPage (.wspage) and hide closed aside#wsRight */
+  .wspage {
+    overflow-x: clip;
+    overflow-y: hidden;
+  }
+  .wspage:not(.right-open) > .ws-right {
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(105%);
+    transition: transform .2s ease, visibility 0s linear .2s;
+  }
+  .wspage.right-open > .ws-right {
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    box-shadow: 0 0 40px var(--shadow-veil);
+    transition: transform .2s ease, visibility 0s;
+  }
+
+  /* Bug 1: prevent right-edge clipping inside aside#wsRight.ws-right and .ws-step rows */
+  .wspage > .ws-right {
+    box-sizing: border-box;
+    width: min(350px, 90vw);
+    max-width: 100%;
+    padding: 18px 16px;
+  }
+  .wspage > .ws-right > .ws-panel-close {
+    top: 18px;
+    right: 16px;
+  }
+  .wspage > .ws-right > .ws-rpane {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 10px 4px 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+  .ws-rpane > *,
+  .ws-workflow-head,
+  .ws-steps,
+  .ws-step {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ws-workflow-head h3,
+  .ws-workflow-head p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .ws-step {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+  .ws-step strong,
+  .ws-step small {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .ws-step .ws-who {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .wspage > .ws-right {
+    width: min(340px, 92vw);
+    padding: 16px 14px;
+  }
+  .wspage > .ws-right > .ws-panel-close {
+    top: 16px;
+    right: 14px;
+  }
+  .wspage > .ws-right > .ws-rpane {
+    padding: 4px 12px 4px 4px;
+  }
+}
+
+
+/* ── [05] Teams (#p=teams) ── */
+@media (max-width: 768px) {
+  /* 1. Assistant reaction corner (.tm-rx) & agent reaction pill collision */
+  .tm-rx {
+    right: 4px;
+    bottom: -14px;
+  }
+  .tm-rx-bar {
+    right: 0;
+    max-width: calc(100vw - 24px);
+  }
+  .tm-msg-agent .tm-bubble > .tm-react-agents {
+    right: 42px;
+  }
+  .tm-msg-owner .tm-bubble > .tm-react-agents {
+    right: 6px;
+  }
+  .tm-react-who {
+    max-width: min(260px, calc(100vw - 32px));
+  }
+
+  /* 2. Chat header (.tm-chat-head) & message header (.tm-head) */
+  .tm-chat-head {
+    max-width: 100%;
+    overflow: hidden;
+    gap: 4px;
+    padding: 2px 6px;
+  }
+  .tm-chat-head .tm-title-btn {
+    margin-left: 0;
+    padding: 2px 4px;
+  }
+  .tm-chat-head .tm-rename-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .tm-head {
+    max-width: 100%;
+  }
+  .tm-asks {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* 3. Composer (+ menu, folder/GitHub popovers, chips, @calls, typing) */
+  .tm-composer {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .tm-plus-menu {
+    left: 8px;
+    max-width: calc(100vw - 16px);
+    max-height: min(60dvh, calc(var(--vv-h, 100dvh) - 110px));
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+  .tm-folder-pop,
+  .tm-gh-pop {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px);
+    max-height: min(55vh, calc(var(--vv-h, 100dvh) - 120px));
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+  .tm-attach-chips {
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .tm-chip {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .tm-chip-name {
+    flex: 1 1 auto;
+    max-width: min(190px, 55vw);
+  }
+  .tm-calls {
+    padding: 4px 2px 0;
+    min-width: 0;
+  }
+  .tm-call {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .tm-call-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tm-typing {
+    max-width: 100%;
+  }
+  .tm-typing-who {
+    max-width: 100%;
+  }
+  .tm-typing-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 4. @mention / /skill suggestion popup (.tm-sug) */
+  .tm-sug {
+    left: 8px;
+    right: 8px;
+    min-width: 0;
+    max-width: calc(100% - 16px);
+    max-height: min(280px, calc(var(--vv-h, 100dvh) - 140px));
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  .tm-sug-item {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .tm-sug-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .tm-sug-name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tm-sug-role {
+    max-width: 100%;
+  }
+
+  /* 5. Approval, Acceptance, Opportunity cards (.tm-ap, .tm-acc, .tm-opp) */
+  .tm-ap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+  .tm-ap code,
+  .tm-md code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .tm-ap-acts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tm-ap-rp-foot {
+    flex-wrap: wrap;
+  }
+  .tm-ap-rp-foot .ws-btn {
+    max-width: 100%;
+  }
+
+  /* 6. Side drawer (.tm-side: Việc | Thông tin | Nhóm) & row menu */
+  .tm-row-menu {
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+  .tm-side-body {
+    overflow-x: hidden;
+    padding: 4px 12px max(18px, env(safe-area-inset-bottom, 0px));
+  }
+  .tm-side-bar {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  .tm-side .tm-tab {
+    padding: 0 4px;
+    gap: 4px;
+  }
+  .tm-tab > span:not(.tm-tab-n) {
+    text-overflow: ellipsis;
+  }
+  .tm-mact {
+    padding: 0 2px 12px 12px;
+  }
+  .tm-info-sechead,
+  .tm-info-addlink,
+  .tm-as-tools {
+    flex-wrap: wrap;
+  }
+  .tm-info-addlink input {
+    min-width: 160px;
+  }
+  .tm-info-found li > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .tm-info-found li > span > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Reaction picker pills & long-press sheet on 340-375px phones */
+  .tm-rx-pick {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+  }
+  .tm-sheet .tm-rx-pick {
+    min-width: 0;
+    max-width: 44px;
+    height: 40px;
+    font-size: 26px;
+  }
+
+  /* Compact chat head when .tm-jobs-chip + back + avatar + search + gear all show at 340px */
+  .tm-chat-head {
+    gap: 2px;
+    padding: 2px 4px;
+  }
+  .tm-chat-head .tm-back,
+  .tm-chat-head .ws-btn.tm-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 44px;
+    padding: 0;
+  }
+  .tm-chat-head .tm-jobs-chip {
+    padding: 4px 8px;
+    gap: 3px;
+  }
+  .tm-chat-head .tm-title strong {
+    font-size: 16px;
+  }
+  .tm-chat-head .tm-sub {
+    font-size: 14px;
+  }
+
+  /* Keep 3 segment buttons readable in approval/job reply boxes at 340px */
+  .tm-ap-seg-b {
+    font-size: 13.5px;
+    gap: 3px;
+    padding: 0 3px;
+  }
+  .tm-ap-seg-b svg {
+    width: 15px;
+    height: 15px;
+  }
+  .tm-ap-acts .ws-btn {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  /* Fit Việc [n] | Thông tin | Nhóm tabs cleanly inside 340px header beside 44px close button */
+  .tm-side .tm-tab {
+    font-size: 14px;
+    gap: 3px;
+    padding: 0 3px;
+  }
+  .tm-tab .ic {
+    width: 15px;
+    height: 15px;
+  }
+  .tm-tab-n {
+    padding: 0 5px;
+    font-size: 11.5px;
+  }
+
+  /* Reclaim horizontal room inside narrow job/member sub-blocks */
+  .tm-jb-meta,
+  .tm-jb-why,
+  .tm-jb-go,
+  .tm-jr-rp,
+  .tm-jb-steps,
+  .tm-jb .tm-report {
+    margin-left: 8px;
+  }
+  .tm-sr-why,
+  .tm-sr-go,
+  .tm-sr-meta {
+    margin-left: 12px;
+  }
+}
+
+
+/* ── [06] Brain Files / Vault page (console.js renderFiles, _injectExtraCss, style.css, console.css) ── */
+@media (max-width: 768px) {
+  .fm-page,
+  .fm-page .fm-browse,
+  .fm-page .fm-list {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .fm-page .fm-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .fm-page .fm-crumb {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .fm-page .fm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .fm-page .fm-actions .s-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    padding: 6px 10px;
+    min-height: 36px;
+    max-width: 100%;
+  }
+
+  .fm-page .fm-list .fm-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 8px;
+    padding: 10px 12px;
+  }
+
+  .fm-page .fm-row .fm-ico {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .fm-page .fm-row .fm-name {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .fm-page .fm-row .fm-search-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .fm-page .fm-row .fm-size {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-left: auto;
+    font-size: 12px;
+  }
+
+  .fm-page .fm-row .fm-size:empty {
+    display: none;
+  }
+
+  .fm-page .fm-row .fm-row-act {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-left: 26px;
+    opacity: 1;
+  }
+
+  .fm-page .fm-row .fm-row-act button {
+    font-size: 12.5px;
+    padding: 5px 10px;
+    min-height: 32px;
+    border-radius: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fm-page .fm-actions .s-btn-ghost {
+    font-size: 13px;
+    padding: 5px 9px;
+    min-height: 34px;
+  }
+
+  .fm-page .fm-list .fm-row {
+    padding: 9px 10px;
+  }
+
+  .fm-page .fm-row .fm-row-act {
+    padding-left: 0;
+  }
+
+  .fm-page .fm-row .fm-row-act button {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+}
+
+
+/* ── [07] Models, MCP Connections, Skills, Store Packs, Settings, Account, and Usage pages (340-375px mobile audit) ── */
+@media (max-width: 768px) {
+  /* 1. Models page: provider cards, chips, badges, background card, OAuth/compat inputs, Local Ollama tab */
+  .cview-body .ord-head .prov-name,
+  .cview-body .ord-head .prov-status {
+    overflow-wrap: anywhere;
+  }
+  .cview-body .ord-chips .ord-mchip .ord-up {
+    flex: none;
+  }
+  .cview-body .ord-chips .mb-chip,
+  .cview-body .ord-chips .cp-eff {
+    padding: 6px 11px;
+  }
+  .cview-body .ord-badges-m {
+    max-width: 100%;
+  }
+  .cview-body .ord-badges-m .prov-badge,
+  .cview-body .ord-badges-m .ord-pos {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  .cview-body .aux-now {
+    flex-wrap: wrap;
+  }
+  .cview-body .aux-now-prov {
+    overflow-wrap: anywhere;
+  }
+  .cview-body .aux-now-act.ord-chips {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .cview-body .prov-action .js-input,
+  .cview-body #oauthCb {
+    flex: 1 1 160px;
+    min-width: 0 !important;
+    font-size: 16px;
+  }
+  .cview-body .prov-action #oauthMsg > div {
+    flex-wrap: wrap;
+  }
+  .cview-body #oauthMsg,
+  .cview-body #grokMsg,
+  .cview-body #agyMsg,
+  .cview-body #museMsg {
+    flex: 1 1 100%;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+  }
+  .cview-body .mtabs {
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .cview-body .mtab {
+    flex: none;
+    white-space: nowrap;
+  }
+  .cview-body .ol-empty {
+    padding: 20px 14px;
+  }
+  .cview-body .ol-h,
+  .cview-body .ol-cmd,
+  .cview-body .ol-row,
+  .cview-body .ol-conn,
+  .cview-body .ol-row-item {
+    flex-wrap: wrap;
+  }
+  .cview-body .gcard .ol-cmd .gcard-btn,
+  .cview-body .gcard.ol-conn .gcard-btn.ol-doi,
+  .cview-body .gcard .ol-row .gcard-btn {
+    width: auto;
+    flex: none;
+    margin-left: auto;
+  }
+  .cview-body .ol-conn-ep {
+    overflow-wrap: anywhere;
+  }
+  .cview-body .ol-in {
+    flex: 1 1 140px;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .cview-body .ol-row-item .grow {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+  .cview-body .ol-row-note {
+    max-width: 100%;
+  }
+  .cview-body .ol-row-item .ol-go {
+    margin-left: auto;
+  }
+
+  /* 2. Connections (mcp): Super Post King bridge banner, guides, search, wizard copy row, touch targets */
+  .cview-body .spb-left {
+    min-width: 0;
+    flex: 1 1 220px;
+  }
+  .cview-body .spb-meta code {
+    overflow-wrap: anywhere;
+  }
+  .cview-body .spb-actions {
+    width: 100%;
+  }
+  .cview-body #catQ {
+    flex: 1 1 100%;
+    max-width: 100% !important;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .cview-body .cat-filter {
+    max-width: 100%;
+  }
+  .cview-body .conn-guide > span,
+  .cview-body .amb-hidden span {
+    flex: 1 1 100%;
+    min-width: 0 !important;
+  }
+  .cview-body .conn-guide .mp-btn,
+  .cview-body .amb-hidden .mp-btn,
+  .wiz-copy .wiz-copy-btn,
+  .mp-foot .mp-btn {
+    margin-left: 0;
+  }
+  .wiz-copy {
+    flex-wrap: wrap;
+  }
+  .wiz-copy input {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .mp-foot > div {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cview-body .cat-x {
+    opacity: 0.7;
+    width: 32px;
+    height: 32px;
+  }
+  .qr-img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 3. Skills (studio.js dynamically injects <style> after links -> keep .cview-body prefix for specificity) */
+  .cview-body .gr-bar input {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: none;
+    font-size: 16px;
+  }
+  .cview-body .sk3-seg {
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cview-body .sk3-seg button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 0 10px;
+  }
+  .cview-body .sk3-sort {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .cview-body .sk3-sort select {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    font-size: 16px;
+  }
+  .cview-body .sk3-nm,
+  .cview-body .sk3-ds {
+    overflow-wrap: anywhere;
+  }
+  .cview-body .sk3-detail {
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  }
+  .cview-body .sk3-form .row {
+    flex-wrap: wrap;
+  }
+  .cview-body .sk3-form .js-input,
+  .cview-body .sk3-form input,
+  .cview-body .sk3-form select,
+  .cview-body .sk3-form textarea {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  /* 4. Store Packs (packs.js) */
+  .cview-body .kho-sap {
+    min-width: 0;
+    width: 100%;
+  }
+  .cview-body .kho-sap select {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .cview-body .kho-nhom,
+  .cview-body .kho-chip-ma {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cview-body .kho-the .prov-meta {
+    overflow-wrap: anywhere;
+  }
+  .cview-body .kho-btn {
+    min-width: 0;
+  }
+
+  /* 5. Settings forms & embedded #quickSet / #voiceCard */
+  .cview-body .settings-links button {
+    grid-template-columns: 24px minmax(0, 1fr);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .cview-body .settings-links button b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .cview-body .settings-card-head {
+    flex-wrap: wrap;
+  }
+  .cview-body .settings-page .js-input,
+  .cview-body #quickSet .js-input,
+  .cview-body #quickSet select,
+  .cview-body #quickSet input,
+  .cview-body #setDomain {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .cview-body .v2-voice-row,
+  .cview-body .dom-field {
+    flex-wrap: wrap;
+  }
+
+  /* 6. Account (profile, 2FA, sessions & security log, CLI tokens) */
+  .cview-body .ac-page .js-input,
+  .cview-body #tkName,
+  .cview-body #tkScope {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .cview-body .sec-item,
+  .cview-body .tk-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .cview-body .tk-info {
+    flex: 1 1 200px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .cview-body .sec-item .gcard-btn,
+  .cview-body .tk-row .gcard-btn {
+    margin-left: auto;
+  }
+  .cview-body .tfa-rec-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  /* 7. Usage (usage.js dynamically injects <style> after links -> keep .cview-body prefix for specificity) */
+  .cview-body .tk-wrap,
+  .cview-body .uz-wrap {
+    min-width: 0;
+  }
+  .cview-body .tk-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cview-body .tk-grid > * {
+    min-width: 0;
+  }
+  .cview-body .tk-seg {
+    flex: 1 1 100%;
+    max-width: 100%;
+    order: 3;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cview-body .tk-seg button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .cview-body .tk-tbl-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .cview-body .tk-tbl,
+  .cview-body .uz-tbl {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .cview-body .tk-tbl th,
+  .cview-body .tk-tbl td,
+  .cview-body .uz-tbl th,
+  .cview-body .uz-tbl td {
+    white-space: nowrap;
+  }
+  .cview-body .tk-muc-strip {
+    flex-wrap: wrap;
+  }
+  .cview-body .tk-muc-strip .sp {
+    margin-left: auto;
+  }
+  .cview-body .tk-ns input[type="number"] {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .cview-body .tk-ns .acts,
+  .cview-body .tk-ns .kw-row,
+  .cview-body .tg-h {
+    flex-wrap: wrap;
+  }
+  .cview-body .tg-x {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .cview-body .ord-act {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  .cview-body .spb-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .cview-body .sk3-top .pb-actions {
+    width: 100%;
+  }
+  .cview-body .sk3-top .pb-actions button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .cview-body .kho-btn-phu {
+    flex: 1 1 auto;
+  }
+  .cview-body .settings-links {
+    grid-template-columns: 1fr;
+  }
+  .cview-body .tk-blist .lab {
+    width: 92px;
+  }
+  .cview-body .tk-blist .val {
+    width: 48px;
+  }
+}
+
+
+/* ── [08] Tasks / Kanban, Conversations Inbox, Chatbot Cards, and Webhooks Mobile Layout (340-375px) ── */
+/* Mobile layout polish (340-375px) for Tasks, Conversations Inbox, Chatbot Cards, and Webhooks */
+@media (max-width: 768px) {
+  /* 1) Tasks / Kanban: ensure last row/card clears the 56px bottom-right + FAB (top edge 74px from bottom) */
+  .nv-pbody,
+  .nv-main,
+  .nv-ppad {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .nv-pcards:last-child {
+    margin-bottom: 12px;
+  }
+  .nv-pl,
+  .nv-pl .nv-lbl {
+    min-width: 0;
+  }
+  .nv-pl .nv-lbl {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Tasks detail drawer, modal, and sheet: constrain to 100vw and dynamic viewport height (dvh) */
+  .nv-drawer {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-left: 0;
+    box-sizing: border-box;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .nv-modal {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    border-radius: 18px 18px 0 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .nv-sheet {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 88dvh;
+    box-sizing: border-box;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .nv-dpt {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .nv-puq {
+    flex-wrap: wrap;
+  }
+
+  /* 2) Conversations Inbox: filter pills, popovers, customer chat thread, composer & Info panel */
+  .ib-lrow {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ib-whobtn {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ib-who-t {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ib-krow {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ib-kseg {
+    max-width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ib-fm {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: calc(100vw - 16px);
+    max-height: 78dvh;
+    box-sizing: border-box;
+  }
+  .ib-fm-opts {
+    max-height: min(45dvh, 320px);
+  }
+  .ib-pk {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: min(70dvh, 520px);
+    box-sizing: border-box;
+  }
+  .ib-wm {
+    left: 8px;
+    right: auto;
+    width: min(300px, calc(100% - 16px));
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+  }
+
+  .ht-wrap.thread-on .ht-thread {
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+  }
+  .ib-v5 .ht-head {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ib-v5 .ht-head-text {
+    min-width: 0;
+  }
+  .ib-v5 .ht-aibar {
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 12px;
+    box-sizing: border-box;
+  }
+  .ib-say {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ib-v5 .ht-msgs {
+    overflow-x: hidden;
+  }
+  .ib-v5 .ht-msg {
+    max-width: 86%;
+    min-width: 0;
+  }
+  .ib-v5 .ht-bubble {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .ib-v5 .ht-bubble pre,
+  .ib-v5 .ht-bubble table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ib-v5 .ht-info,
+  .ib-v5 .ht-info.ag-on {
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+  .ib-v5 .ht-compose {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ib-v5 .ib-cin,
+  .ib-v5 .ib-draft {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .ib-v5 .ib-draft-a {
+    flex-wrap: wrap;
+  }
+
+  /* 3) Chatbot cards (.cb-*): fix repeat(auto-fill, minmax(320px, 1fr)) overflow below 348px */
+  .cb-bar {
+    flex-wrap: wrap;
+  }
+  .cb-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cb-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .cb-head,
+  .cb-meta {
+    min-width: 0;
+  }
+  .cb-meta .cb-kenh-chip {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cb-acts {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cb-modal {
+    padding: 10px;
+  }
+  .cb-form {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 92dvh;
+    box-sizing: border-box;
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 4) Webhooks: align list bottom clearance with 56px #whNew FAB and upgrade 94vh -> 94dvh */
+  #whList {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  .wh-dlg {
+    width: 100vw;
+    max-width: 100vw;
+    height: 94dvh;
+    max-height: 94dvh;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra-narrow phones (340-375px) */
+  .nv-wd {
+    width: 36px;
+    height: 36px;
+    font-size: 12.5px;
+  }
+  .nv-pus {
+    gap: 4px;
+  }
+  .nv-pus .nv-hs-t {
+    padding: 8px 4px;
+  }
+
+  .ib-kopt {
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+  .ib-kphone {
+    padding: 0 8px;
+  }
+  .ib-v5 .ht-head-text .ib-hname strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ib-mchip {
+    max-width: 44vw;
+    padding: 0 8px 0 9px;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cb-mn-l {
+    max-width: calc(100vw - 48px);
+  }
+}
+
+
+/* ── [10] Frontend media & chunked upload across Main Chat, Partners Chat, Teams, Inbox, and Brain Files ── */
+/* Desktop + base video preview & upload menu styles (shared across style.css / console.css / inbox-compact.css or mobile-polish.css) */
+.attach-chip .chip-thumb-video {
+  width: 34px; height: 34px; border-radius: 6px; overflow: hidden;
+  background: #000; flex-shrink: 0; display: block; line-height: 0;
+}
+.attach-chip .chip-thumb-video video {
+  width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+}
+.msg-attach .att-video-wrap {
+  display: flex; flex-direction: column; gap: 4px; max-width: min(100%, 340px);
+}
+.msg-attach .att-video {
+  display: block; width: 100%; max-width: min(100%, 340px); max-height: 260px;
+  border-radius: 10px; border: 1px solid var(--border); background: #000;
+}
+.msg-attach .att-video-name {
+  font-size: 12px; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tm-chip-vid {
+  width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex: none;
+  background: #000; pointer-events: none;
+}
+.tm-file.is-vid {
+  flex-direction: column; align-items: stretch; padding: 4px; max-width: min(100%, 320px);
+}
+.tm-file.is-vid video {
+  width: 100%; max-width: 300px; max-height: 220px; border-radius: 8px; background: #000; display: block;
+}
+.tm-file.is-vid .tm-file-dl,
+.tm-file.is-vid > span {
+  font-size: 12.5px; color: var(--text2); padding: 3px 4px; text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ib-file-vid {
+  width: 56px; height: 56px; object-fit: cover; display: block; background: #000; pointer-events: none;
+}
+.ib-plus-wrap { position: relative; order: -1; display: inline-flex; }
+.ib-plus-menu,
+.fm-upmenu {
+  position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 60;
+  display: flex; flex-direction: column; min-width: 190px; padding: 4px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg2);
+  box-shadow: var(--shadow-3, 0 8px 24px rgba(0, 0, 0, .22));
+}
+.fm-upwrap { position: relative; display: inline-flex; }
+.fm-upmenu { top: calc(100% + 6px); bottom: auto; right: 0; left: auto; }
+.ib-plus-menu[hidden], .fm-upmenu[hidden] { display: none; }
+.ib-plus-menu button,
+.fm-upmenu button {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--text);
+  font: inherit; font-size: 14px; text-align: left; cursor: pointer; white-space: nowrap;
+}
+.ib-plus-menu button:hover, .ib-plus-menu button:focus-visible,
+.fm-upmenu button:hover, .fm-upmenu button:focus-visible {
+  background: var(--surface-2, var(--bg3)); outline: none;
+}
+
+@media (max-width: 768px) {
+  .msg-attach .att-video-wrap,
+  .msg-attach .att-video,
+  .tm-file.is-vid,
+  .tm-file.is-vid video,
+  .jv-video {
+    max-width: 100%;
+    max-height: 48vh;
+  }
+  .cp-menu .cp-mi,
+  .tm-plus-menu button,
+  .ib-plus-menu button,
+  .fm-upmenu button {
+    min-height: 46px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attach-chip { max-width: calc(100vw - 48px); }
+  .msg-attach .att-video-wrap { width: 100%; max-width: 100%; }
+  .msg-attach .att-video,
+  .tm-file.is-vid video,
+  .jv-video {
+    width: 100%;
+    max-width: 100%;
+    max-height: 42vh;
+  }
+  .cp-menu .cp-mi,
+  .tm-plus-menu button,
+  .ib-plus-menu button,
+  .fm-upmenu button {
+    min-height: 48px;
+  }
+}
